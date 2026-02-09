@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine?</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: Arial, sans-serif;
+  }
+
+  .card {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 350px;
+  }
+
+  h1 { color: #e6005c; }
+  h2 { margin-bottom: 15px; }
+
+  input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    width: 90%;
+    margin-bottom: 15px;
+    font-size: 16px;
+  }
+
+  button {
+    font-size: 17px;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 8px;
+  }
+
+  #yesBtn {
+    background: #ff4d88;
+    color: white;
+  }
+
+  #noBtn {
+    background: #ccc;
+    position: absolute;
+  }
+
+  #shareBtn {
+    background: #25D366;
+    color: white;
+    margin-top: 15px;
+  }
+
+  .heart {
+    position: fixed;
+    bottom: -20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-110vh); opacity: 0; }
+  }
+
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: fall 3s linear forwards;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Hey 💖</h1>
+  <input id="nameInput" placeholder="Enter your name…" />
+  <h2>Will you be my Valentine?</h2>
+  <button id="yesBtn">Yes 💕</button>
+  <button id="noBtn">No 🙃</button>
+</div>
+
+<audio id="music">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const nameInput = document.getElementById("nameInput");
+  const music = document.getElementById("music");
+
+  // Runaway No
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 80);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+
+  // Hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 250);
+
+  // Confetti
+  function launchConfetti() {
+    for (let i = 0; i < 120; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.backgroundColor = `hsl(${Math.random()*360},100%,50%)`;
+      c.style.animationDuration = Math.random() * 2 + 2 + "s";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 3000);
+    }
+  }
+
+  // YES
+  yesBtn.addEventListener("click", () => {
+    const name = nameInput.value || "My Love";
+    music.play();
+    launchConfetti();
+
+    document.body.innerHTML = `
+      <div style="
+        height:100vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        text-align:center;
+        font-family:Arial;
+        background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+        padding:20px;
+      ">
+        <div>
+          <h1>YAYYYY 💘🎉<br>${name}, you’re my Valentine 😍</h1>
+          <button id="shareBtn">Share on WhatsApp 💚</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("shareBtn").onclick = () => {
+      const text = encodeURIComponent("I just said YES to being your Valentine 💖😍");
+      window.open(`https://wa.me/?text=${text}`, "_blank");
+    };
+  });
+</script>
+
+</body>
+</html>
